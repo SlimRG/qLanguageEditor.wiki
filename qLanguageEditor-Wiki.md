@@ -200,3 +200,31 @@
 #### ------------------
 
 #### JSON FUNCTIONS
+<details>  
+  <summary>static bool ParseJSON(const QJsonDocument& jDoc, TDictionary& dic)(QFile* file)</summary> 
+
+  ```C++
+  static bool ParseJSON(const QJsonDocument& jDoc, TDictionary& dic)
+  This function reads jDoc to dic
+ 
+  const QJsonDocument& jDoc -> JSON document to read
+  TDictionary& dic -> link to dic where should save result
+
+  bool (result) <- true if all goes good, false else.
+  ``` 
+</details> 
+
+<details>  
+  <summary>static void SerializeJSON(QJsonDocument& jDoc, TDictionary& dic)</summary> 
+
+  ```C++
+  static void SerializeJSON(QJsonDocument& jDoc, TDictionary& dic)
+  This function reads jDoc to dic
+ 
+  const QJsonDocument& jDoc -> JSON document to read
+  TDictionary& dic -> link to dic where should save result
+
+  bool (result) <- true if all goes good, false else.
+  ``` 
+</details> 
+#### ------------------
