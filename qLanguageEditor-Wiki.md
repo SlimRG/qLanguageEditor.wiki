@@ -30,6 +30,7 @@
 
 #### ------------------
 #### GRAPHIC FUNCTIONS
+
 <details>  
   <summary>void MainWindow::setEnabledElements(bool isEnable)</summary>
 
@@ -170,8 +171,8 @@
 </details> 
 
 #### ------------------
-
 #### FILESYSTEM FUNCTIONS
+
 <details>  
   <summary>static QFile* OpenFile(const QString& filePath, QIODevice::OpenMode mode)</summary> 
 
@@ -197,9 +198,10 @@
   void (result) <- no output
   ``` 
 </details> 
-#### ------------------
 
+#### ------------------
 #### JSON FUNCTIONS
+
 <details>  
   <summary>static bool ParseJSON(const QJsonDocument& jDoc, TDictionary& dic)(QFile* file)</summary> 
 
@@ -208,7 +210,7 @@
   This function reads jDoc to dic
  
   const QJsonDocument& jDoc -> JSON document to read
-  TDictionary& dic -> link to dic where should save result
+  TDictionary& dic -> link to dic where should save
 
   bool (result) <- true if all goes good, false else.
   ``` 
@@ -219,12 +221,29 @@
 
   ```C++
   static void SerializeJSON(QJsonDocument& jDoc, TDictionary& dic)
-  This function reads jDoc to dic
+  This function reads dic to jDoc
  
-  const QJsonDocument& jDoc -> JSON document to read
-  TDictionary& dic -> link to dic where should save result
+  TDictionary& dic -> dic to read
+  const QJsonDocument& jDoc -> JSON document where should save
 
-  bool (result) <- true if all goes good, false else.
+  void (result) <- no output
   ``` 
 </details> 
+
 #### ------------------
+#### TABLE WIDGET FUNCTIONS
+
+<details>  
+  <summary>static void SaveTranslations(TDictionary& dictionary, QTableWidget& tw, const QString& lang)</summary> 
+
+  ```C++
+  static void SaveTranslations(TDictionary& dictionary, QTableWidget& tw, const QString& lang)
+  This function saves translations from tw to dictionary.
+ 
+  TDictionary& dictionary -> 
+  QTableWidget& tw -> 
+  const QString& lang ->
+
+  void (result) <- no output
+  ``` 
+</details> 
