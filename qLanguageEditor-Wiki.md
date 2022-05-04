@@ -99,7 +99,7 @@
 
   ```C++
   on_langBox_currentTextChanged(const QString &langStr) = Event when language combobox's current text changed
-  This function save translation, synchronize table widget with langStr's language
+  This function saves translation, synchronize table widget with langStr's language
 
   const QString& langStr -> new selected language
 
@@ -210,7 +210,7 @@
   This function reads jDoc to dic
  
   const QJsonDocument& jDoc -> JSON document to read
-  TDictionary& dic -> link to dic where should save
+  TDictionary& dic -> dic where should save
 
   bool (result) <- true if all goes good, false else.
   ``` 
@@ -240,9 +240,9 @@
   static void SaveTranslations(TDictionary& dictionary, QTableWidget& tw, const QString& lang)
   This function saves translations from tw to dictionary.
  
-  TDictionary& dictionary -> 
-  QTableWidget& tw -> 
-  const QString& lang ->
+  TDictionary& dictionary -> dictionary where we save translations
+  QTableWidget& tw -> QTableWidget with translations to save
+  const QString& lang -> language name
 
   void (result) <- no output
   ``` 
