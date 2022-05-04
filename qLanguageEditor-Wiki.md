@@ -129,5 +129,72 @@
   ``` 
 </details> 
 
-### BaseUtils
+### BASE UTILS
 
+#### ------------------
+#### LANGUAGE FUNCTIONS
+
+<details>  
+  <summary>TDictionary</summary> 
+
+  ```C++
+  typedef QMap<QString, QMap<QString, QString>> TDictionary;
+  Container for languages;
+  Has architecture: ["LANGUAGE_CODE", ["TRANSLATION_NAME", "TRANSLATION_VALUE"]]
+  ``` 
+</details> 
+
+<details>  
+  <summary>static QSet<QString> GetAllLangs()</summary> 
+
+  ```C++
+  static QSet<QString> GetAllLangs()
+  This function returns all languages in Qt system and pack them into QSet;
+
+  QSet<QString> (result) <- [..., "en_US", "en_UK", ...]
+  ``` 
+</details> 
+
+<details>  
+  <summary>static void AddDicToSet(TDictionary& dic, QSet<QString>& set)</summary> 
+
+  ```C++
+  static void AddDicToSet(TDictionary& dic, QSet<QString>& set)
+  This function gets all languages from TDictionary& and inserts them to QSet<QString>&
+
+  TDictionary& dic -> Dictionary with languages
+  QSet<QString>& set -> QSet where languages should be inserted 
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+#### ------------------
+
+#### ------------------
+#### FILESYSTEM FUNCTIONS
+<details>  
+  <summary>static QFile* OpenFile(const QString& filePath, QIODevice::OpenMode mode)</summary> 
+
+  ```C++
+  static QFile* OpenFile(const QString& filePath, QIODevice::OpenMode mode)
+  This function opens file with mode
+ 
+  const QString& filePath -> path to file
+
+  return (result) <- link to file
+  ``` 
+</details> 
+
+<details>  
+  <summary>static void CloseFile(QFile* file)</summary> 
+
+  ```C++
+  static void CloseFile(QFile* file)
+  This function closes file and free link
+ 
+  filePath -> link to opened QFile
+
+  void (result) <- no output
+  ``` 
+</details> 
