@@ -171,7 +171,6 @@
 
 #### ------------------
 
-#### ------------------
 #### FILESYSTEM FUNCTIONS
 <details>  
   <summary>static QFile* OpenFile(const QString& filePath, QIODevice::OpenMode mode)</summary> 
@@ -193,8 +192,11 @@
   static void CloseFile(QFile* file)
   This function closes file and free link
  
-  filePath -> link to opened QFile
+  QFile* file -> link to opened QFile
 
   void (result) <- no output
   ``` 
 </details> 
+#### ------------------
+
+#### JSON FUNCTIONS
