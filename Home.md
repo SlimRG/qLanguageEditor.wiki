@@ -1,3 +1,249 @@
-Welcome to the qLanguageEditor wiki!
+# IDE Installation
 
+* Windows
+* Linux
+* MacOS 
 
+# Diagram 
+<img src="https://github.com/SlimRG/qLanguageEditor/blob/main/Scheme.svg">
+
+# Code View
+
+## MAIN FUNCTION
+
+### MAIN FUNCTION
+<details>
+  <summary>int main(int argc, char *argv[])</summary>
+ 
+  ```C++
+  Main function = creates QApplication and QMainWindow
+
+  int argc -> count of start arguments
+  char* argv[] -> start arguments
+
+  int (result) <- exit code (0 - EXIT WITH SUCCESS and 1 - EXIT WITH FAILURE)
+
+  ```  
+</details>
+
+### MAIN WINDOW FUNCTIONS
+
+#### ------------------
+#### GRAPHIC FUNCTIONS
+
+<details>  
+  <summary>void MainWindow::setEnabledElements(bool isEnable)</summary>
+
+  ```C++
+  setEnabledElements(bool isEnable) = sets availability of main elements
+  Some elements should be (dis)enable when we load/create file
+
+  bool isEnable -> If true - elements should become enable (and disable otherwise)
+
+  void (result) <- no output
+
+  ```  
+
+</details>
+
+<details>  
+  <summary>void initLangBox(QSet<QString>& langs)</summary> 
+
+  ```C++
+  initLangBox(QSet<QString>& langs) = Inizializate language combobox with langs 
+  Set langBox, addButton, saveButton enable and copy langs to langBox
+
+  langs -> QSet of languages in QLocale::name() format
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+#### ------------------
+
+<details>  
+  <summary>SLOT: void on_createButton_clicked()</summary> 
+
+  ```C++
+  on_createButton_clicked() = Event when "Create file" button is clicked
+  This function cleans dictionary and table widget, gets language list from BaseUtils and inizialize language combobox with this language list.
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+<details>  
+  <summary>SLOT: void on_addButton_clicked()</summary> 
+
+  ```C++
+  on_addButton_clicked() = Event when "Add Row" button is clicked
+  This function adds new row into table widget by BaseUtils function
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+<details>  
+  <summary>SLOT: void on_tableWidget_itemChanged()</summary> 
+
+  ```C++
+  on_tableWidget_itemChanged() = Event when table widget's item is changed
+  This function colors all dublicates of "Name" column
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+<details>  
+  <summary>SLOT: void on_langBox_currentTextChanged(const QString &langStr)</summary> 
+
+  ```C++
+  on_langBox_currentTextChanged(const QString &langStr) = Event when language combobox's current text changed
+  This function saves translation, synchronize table widget with langStr's language
+
+  const QString& langStr -> new selected language
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+<details>  
+  <summary>SLOT: void on_saveButton_clicked()</summary> 
+
+  ```C++
+  on_saveButton_clicked() = Event when "Save" button is clicked
+  This function creates JSON from dictionary, compress and saves JSON to file by BaseUtils functions
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+<details>  
+  <summary>SLOT: void on_loadButton_clicked()</summary> 
+
+  ```C++
+  on_loadButton_clicked() = Event when "Load" button is clicked
+  This function reads and decompress JSON from file, deserialize it to dictionary, inizialize language combobox with dictionary.
+  All done, using BaseUtils functions.
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+### BASE UTILS
+
+#### ------------------
+#### LANGUAGE FUNCTIONS
+
+<details>  
+  <summary>TDictionary</summary> 
+
+  ```C++
+  typedef QMap<QString, QMap<QString, QString>> TDictionary;
+  Container for languages;
+  Has architecture: ["LANGUAGE_CODE", ["TRANSLATION_NAME", "TRANSLATION_VALUE"]]
+  ``` 
+</details> 
+
+<details>  
+  <summary>static QSet<QString> GetAllLangs()</summary> 
+
+  ```C++
+  static QSet<QString> GetAllLangs()
+  This function returns all languages in Qt system and pack them into QSet;
+
+  QSet<QString> (result) <- [..., "en_US", "en_UK", ...]
+  ``` 
+</details> 
+
+<details>  
+  <summary>static void AddDicToSet(TDictionary& dic, QSet<QString>& set)</summary> 
+
+  ```C++
+  static void AddDicToSet(TDictionary& dic, QSet<QString>& set)
+  This function gets all languages from TDictionary& and inserts them to QSet<QString>&
+
+  TDictionary& dic -> Dictionary with languages
+  QSet<QString>& set -> QSet where languages should be inserted 
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+#### ------------------
+#### FILESYSTEM FUNCTIONS
+
+<details>  
+  <summary>static QFile* OpenFile(const QString& filePath, QIODevice::OpenMode mode)</summary> 
+
+  ```C++
+  static QFile* OpenFile(const QString& filePath, QIODevice::OpenMode mode)
+  This function opens file with mode
+ 
+  const QString& filePath -> path to file
+
+  return (result) <- link to file
+  ``` 
+</details> 
+
+<details>  
+  <summary>static void CloseFile(QFile* file)</summary> 
+
+  ```C++
+  static void CloseFile(QFile* file)
+  This function closes file and free link
+ 
+  QFile* file -> link to opened QFile
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+#### ------------------
+#### JSON FUNCTIONS
+
+<details>  
+  <summary>static bool ParseJSON(const QJsonDocument& jDoc, TDictionary& dic)(QFile* file)</summary> 
+
+  ```C++
+  static bool ParseJSON(const QJsonDocument& jDoc, TDictionary& dic)
+  This function reads jDoc to dic
+ 
+  const QJsonDocument& jDoc -> JSON document to read
+  TDictionary& dic -> dic where should save
+
+  bool (result) <- true if all goes good, false else.
+  ``` 
+</details> 
+
+<details>  
+  <summary>static void SerializeJSON(QJsonDocument& jDoc, TDictionary& dic)</summary> 
+
+  ```C++
+  static void SerializeJSON(QJsonDocument& jDoc, TDictionary& dic)
+  This function reads dic to jDoc
+ 
+  TDictionary& dic -> dic to read
+  const QJsonDocument& jDoc -> JSON document where should save
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+#### ------------------
+#### TABLE WIDGET FUNCTIONS
+
+<details>  
+  <summary>static void SaveTranslations(TDictionary& dictionary, QTableWidget& tw, const QString& lang)</summary> 
+
+  ```C++
+  static void SaveTranslations(TDictionary& dictionary, QTableWidget& tw, const QString& lang)
+  This function saves translations from tw to dictionary.
+ 
+  TDictionary& dictionary -> dictionary where we save translations
+  QTableWidget& tw -> QTableWidget with translations to save
+  const QString& lang -> language name
+
+  void (result) <- no output
+  ``` 
+</details> 
