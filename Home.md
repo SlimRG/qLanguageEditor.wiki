@@ -296,7 +296,7 @@
 
   ```C++
   static void AddRow(QTableWidget& tw)
-  This function add new empty row in tw
+  This function adds new empty row in tw
  
   QTableWidget& tw -> QTableWidget with translations
 
