@@ -247,3 +247,59 @@
   void (result) <- no output
   ``` 
 </details> 
+
+<details>  
+  <summary>static void SyncTable(TDictionary& dictionary, QTableWidget& tw, const QString& lang)</summary> 
+
+  ```C++
+  static void SyncTable(TDictionary& dictionary, QTableWidget& tw, const QString& lang)
+  This function saves translations from dictionary to tw.
+ 
+  TDictionary& dictionary -> dictionary where we get translations
+  QTableWidget& tw -> QTableWidget where we save translations
+  const QString& lang -> language name
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+<details>  
+  <summary>static void ColorTable(QTableWidget& tw, const QBrush& brush)</summary> 
+
+  ```C++
+  static void ColorTable(QTableWidget& tw, const QBrush& brush)
+  This function sets all elements backgrounds to brush
+ 
+  QTableWidget& tw -> QTableWidget with translations
+  const QBrush& brush -> QBrush for elements background 
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+<details>  
+  <summary>static void ColorDuplicatesInTable(QTableWidget& tw, const QBrush& brush)</summary> 
+
+  ```C++
+  static void ColorDuplicatesInTable(QTableWidget& tw, const QBrush& brush)
+  This function colors duplications background
+ 
+  QTableWidget& tw -> QTableWidget with translations
+  const QBrush& brush -> QBrush for elements background 
+
+  void (result) <- no output
+  ``` 
+</details> 
+
+<details>  
+  <summary>static void AddRow(QTableWidget& tw)</summary> 
+
+  ```C++
+  static void AddRow(QTableWidget& tw)
+  This function add new empty row in tw
+ 
+  QTableWidget& tw -> QTableWidget with translations
+
+  void (result) <- no output
+  ``` 
+</details> 
