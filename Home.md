@@ -1,9 +1,12 @@
 # Compilation from source
 
-Your OS (We use cross-platform compilation, so on one OS use can compile app for another OSs):
-* Windows
-* Linux
-* MacOS 
+You can use cross-compilation only on Linux System
+
+We recommend you to use WSL + Xserver for windows if you have Windows 10/11 or use virtual machine<br>
+**Note: Don't ue Virtual Box - it has some bugs with SIMD instruction optimiztion**
+
+Install Qt5:
+* 
 
 # Diagram 
 <img src="https://github.com/SlimRG/qLanguageEditor/blob/main/Scheme.svg">
