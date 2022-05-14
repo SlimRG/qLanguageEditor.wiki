@@ -87,11 +87,35 @@ We recommend you to use WSL2 + Xserver for windows if you have Windows 10/11 or 
   ``` 
   Enter by using password
 
-  3) Compile Qt5
+  3) Go into MXE
   ```Bash
-  cd mxe && make qt5
+  cd mxe
+  ``` 
+
+  4) Open MakeFile
+  ```Bash
+  nano Makefile
+  ``` 
+
+  5) Add x64 platform
+
+  Before:
+  ```Bash
+  MXE_TARGETS := i686-w64-mingw32.static
+  ``` 
+
+  After:
+  ```Bash
+  MXE_TARGETS := i686-w64-mingw32.static x86_64-w64-mingw32.static
+  ``` 
+
+  6) Compile Qt5
+  ```Bash
+  make qt5
   ``` 
  
+  7) Have a cup of tea or coffee and wait - it takes 2-3 Hours   
+
 </details>
 
 # Diagram 
