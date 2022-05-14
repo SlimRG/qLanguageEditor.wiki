@@ -5,8 +5,20 @@ You can use cross-compilation only on Linux System
 We recommend you to use WSL + Xserver for windows if you have Windows 10/11 or use virtual machine<br>
 **Note: Don't ue Virtual Box - it has some bugs with SIMD instruction optimiztion**
 
-Install Qt5:
-* 
+<details>  
+  <summary>Install Qt5:</summary> 
+
+     
+
+  ```C++
+  initLangBox(QSet<QString>& langs) = Inizializate language combobox with langs 
+  Set langBox, addButton, saveButton enable and copy langs to langBox
+
+  langs -> QSet of languages in QLocale::name() format
+
+  void (result) <- no output
+  ``` 
+</details> 
 
 # Diagram 
 <img src="https://github.com/SlimRG/qLanguageEditor/blob/main/Scheme.svg">
