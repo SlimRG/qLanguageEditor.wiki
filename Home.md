@@ -38,7 +38,7 @@ We recommend you to use WSL2 + Xserver for windows if you have Windows 10/11 or 
   8) Install Xserver from Microsoft Store<br>
   [Microsoft Store](https://apps.microsoft.com/store/detail/windows-subsystem-for-linux-preview/9P9TQF7MRM4R)
   
-  9) Run Windows Subsystem for Linux Preview and close it (needs to activate Xserver)
+  9) Run Windows Subsystem for Linux Preview, wait until command promt starts and close Terminal (needs to activate Xserver)
 
   10)  Reboot PC
 
