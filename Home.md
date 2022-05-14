@@ -44,6 +44,30 @@ We recommend you to use WSL2 + Xserver for windows if you have Windows 10/11 or 
 
 </details> 
 
+<details>
+  <summary>Install Qt Creator</summary>
+ 
+  **We use Ubuntu or WSL Terminal (Use Ubuntu tab)**
+
+  1) Login as root
+   ```Bash
+  sudo su
+  ```  
+  Enter by using password
+
+  2) Install Qt 
+   ```Bash
+   apt-get update && apt-get install build-essential qt5-default qtcreator qtbase5-examples qtdeclarative5-examples git mesa-common-dev -y
+   ```
+
+   3) Exit root
+   ```Bash
+   exit
+   ```
+
+
+</details>
+
 # Diagram 
 <img src="https://github.com/SlimRG/qLanguageEditor/blob/main/Scheme.svg">
 
