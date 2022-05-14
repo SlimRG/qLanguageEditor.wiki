@@ -1,23 +1,47 @@
 # Compilation from source
 
-You can use cross-compilation only on Linux System
+You can use cross-compilation only on Linux System on x64 (Intel/AMD) architecture.
 
-We recommend you to use WSL + Xserver for windows if you have Windows 10/11 or use virtual machine<br>
+We recommend you to use WSL2 + Xserver for windows if you have Windows 10/11 or use virtual machine<br>
 **Note: Don't ue Virtual Box - it has some bugs with SIMD instruction optimiztion**
 
 <details>  
-  <summary>Install Qt5:</summary> 
+  <summary>Install WSL2 + X Server</summary>      
 
-     
+  **Windows 11 ONLY**
 
-  ```C++
-  initLangBox(QSet<QString>& langs) = Inizializate language combobox with langs 
-  Set langBox, addButton, saveButton enable and copy langs to langBox
-
-  langs -> QSet of languages in QLocale::name() format
-
-  void (result) <- no output
+  1) Activate WSL <br> 
+  Use PowerShell **as admin**:<br>
+  ```PowerShell
+  Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux
+  Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform
   ``` 
+
+  2) Reboot PC
+
+  3) Download and install latest WSL2<br>
+  [Microsoft WSL2 FOR x64](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi)
+
+  4) Reboot PC
+
+  5)  Set WSL2 as default. <br>
+  Use PowerShell **as admin**:<br>
+  ```PowerShell
+  wsl --set-default-version 2
+  ```  
+
+  6) Install Ubuntu from Microsoft Store<br>
+  [Microsoft Store](https://apps.microsoft.com/store/detail/ubuntu/9PDXGNCFSCZV) 
+
+  7) Start Ubuntu app and install Ubuntu
+
+  8) Install Xserver from Microsoft Store<br>
+  [Microsoft Store](https://apps.microsoft.com/store/detail/windows-subsystem-for-linux-preview/9P9TQF7MRM4R)
+  
+  9) Run Windows Subsystem for Linux Preview and close it (needs to activate Xserver)
+
+  10)  Reboot PC
+
 </details> 
 
 # Diagram 
