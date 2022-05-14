@@ -1,5 +1,6 @@
-# IDE Installation
+# Compilation from source
 
+Your OS (We use cross-platform compilation, so on one OS use can compile app for another OSs):
 * Windows
 * Linux
 * MacOS 
