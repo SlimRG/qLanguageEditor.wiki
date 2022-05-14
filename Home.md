@@ -69,8 +69,29 @@ We recommend you to use WSL2 + Xserver for windows if you have Windows 10/11 or 
    ```Bash
    qtcreator
    ```
+</details>
 
+<details>
+  <summary>Install MXE (crossplatform compilation)</summary>
+ 
+  **We use Ubuntu or WSL Terminal (Use Ubuntu tab)**
 
+  1) Clone git MXE
+  ```Bash
+  git clone https://github.com/mxe/mxe.git
+  ``` 
+
+  2) Install dependencies
+  ```Bash
+  sudo apt-get update && sudo apt-get install autoconf automake autopoint bash bison bzip2 flex g++ g++-multilib gettext git gperf intltool libc6-dev-i386 libgdk-pixbuf2.0-dev libltdl-dev libssl-dev libtool-bin libxml-parser-perl lzip make openssl p7zip-full patch perl python3 python3-mako ruby sed unzip wget xz-utils python-is-python3 g++-multilib libc6-dev-i386 texinfo -y
+  ``` 
+  Enter by using password
+
+  3) Compile Qt5
+  ```Bash
+  cd mxe && make qt5
+  ``` 
+ 
 </details>
 
 # Diagram 
