@@ -65,6 +65,11 @@ We recommend you to use WSL2 + Xserver for windows if you have Windows 10/11 or 
    exit
    ```
 
+   4) You can start Qt Creator from Start Menu like Windows app (look into folder Ubuntu) or use command:
+   ```Bash
+   qtcreator
+   ```
+
 
 </details>
 
